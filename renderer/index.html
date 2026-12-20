@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>x3lanix launcher</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bg">
+  <canvas id="canvas"></canvas>
+  <div class="gbg" id="g1"></div>
+  <div class="gbg" id="g2"></div>
+  <div class="vignette"></div>
+</div>
+
+<header class="topbar">
+  <div class="glass pill" id="namePill">x3lanix launcher</div>
+  <div class="glass pill" id="clock">--:--</div>
+</header>
+
+<main>
+  <div id="rail"></div>
+</main>
+
+<div id="banner">
+  <div class="bn-top">
+    <div id="title"></div>
+    <div id="sub"></div>
+  </div>
+  <div class="bn-btns">
+    <button id="bnPlay" class="glass pill play"><span>&#9654;</span><b>Graj</b></button>
+    <button id="bnDel" class="glass pill play">Odinstaluj</button>
+  </div>
+</div>
+
+<aside id="settings" class="glass hidden"></aside>
+<div id="ctx" class="glass hidden"></div>
+
+<div id="modal" class="hidden">
+  <div class="box glass">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <input id="mInput" type="text" spellcheck="false">
+    <div class="row">
+      <button class="glass pill" id="mCancel">Anuluj</button>
+      <button class="glass pill primary" id="mOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="launching" class="hidden">
+  <div class="ring"></div>
+  <div id="lText"></div>
+</div>
+
+<div id="drop" class="hidden glass">Upuść plik .exe, aby dodać do biblioteki</div>
+<div id="toast" class="glass pill hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

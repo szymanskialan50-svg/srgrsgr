@@ -1,0 +1,39 @@
+{
+  "name": "glass-launcher",
+  "version": "1.0.0",
+  "description": "Glass Launcher - launcher gier w stylu PS5 z liquid glass",
+  "main": "main.js",
+  "author": "Glass Launcher",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.glasslauncher.app",
+    "productName": "Glass Launcher",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "renderer/**/*"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Glass Launcher",
+      "runAfterFinish": true,
+      "artifactName": "GlassLauncher-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "GlassLauncher-Portable-${version}.${ext}"
+    }
+  }
+}
